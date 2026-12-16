@@ -6,6 +6,7 @@
 <title>Osvaldo Marino | Cybersecurity Student Portfolio | Atlanta, GA</title>
 <meta name="description" content="Osvaldo Marino, cybersecurity student at Georgia State University. Homelab write-ups on hardening, a Wazuh home SOC, a simulated-attack incident report, and self-hosting with zero open ports.">
 <meta name="author" content="Osvaldo Marino">
+<script src="/js/theme-init.js"></script>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,53 +14,195 @@
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div class="wrap">
-  <header class="site">
+<header class="site-header" id="site-header" data-scrolled="false">
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+  <div class="site-header__inner">
     <a class="mark" href="#about">osvaldomarino.dev</a>
-    <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#write-ups">Write-ups</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
+    <div class="header-actions">
+      <nav class="nav-desktop" id="nav-desktop" aria-label="Primary">
+        <div class="nav-dropdown" id="nav-work-dropdown">
+          <button
+            type="button"
+            class="nav-dropdown__trigger"
+            id="nav-work-trigger"
+            data-spy-target="#projects"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="nav-work-menu"
+          >
+            <span>Work</span>
+            <svg class="nav-dropdown__chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 4.25 6 7.75l3.5-3.5"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" id="nav-work-menu" role="menu" aria-labelledby="nav-work-trigger" hidden>
+            <a class="nav-dropdown__item" role="menuitem" href="#projects" data-work-jump="projects">
+              <span class="nav-dropdown__item-title">Projects</span>
+              <span class="nav-dropdown__item-sub">Homelab builds &amp; results</span>
+            </a>
+            <a class="nav-dropdown__item" role="menuitem" href="#projects" data-work-jump="labs">
+              <span class="nav-dropdown__item-title">Labs</span>
+              <span class="nav-dropdown__item-sub">Wazuh SIEM &amp; attack range</span>
+            </a>
+            <a class="nav-dropdown__item" role="menuitem" href="/blog/">
+              <span class="nav-dropdown__item-title">Write-ups</span>
+              <span class="nav-dropdown__item-sub">Full technical archive</span>
+            </a>
+          </div>
+        </div>
+        <a href="#experience">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-desktop__indicator" aria-hidden="true"></span>
+      </nav>
+      <a class="header-icon-link" href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <a class="header-icon-link" href="https://www.linkedin.com/in/omarino1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M13.6 1H2.4C1.63 1 1 1.63 1 2.4v11.2c0 .77.63 1.4 1.4 1.4h11.2c.77 0 1.4-.63 1.4-1.4V2.4c0-.77-.63-1.4-1.4-1.4ZM5.2 12.8H3.1V6.3h2.1v6.5ZM4.15 5.4a1.22 1.22 0 1 1 0-2.44 1.22 1.22 0 0 1 0 2.44ZM12.9 12.8h-2.1V9.55c0-.78-.01-1.78-1.08-1.78-1.09 0-1.25.85-1.25 1.72v3.31H6.37V6.3h2.01v.89h.03c.28-.53.97-1.09 1.99-1.09 2.13 0 2.5 1.4 2.5 3.22v3.48Z"/>
+        </svg>
+      </a>
+      <div class="nav-mobile">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-haspopup="true"
+          aria-label="Open navigation menu"
+        >
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icon-swap__svg" data-icon-state="a" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/>
+            </svg>
+            <svg class="icon-swap__svg" data-icon-state="b" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l10 10M14 4L4 14"/>
+            </svg>
+          </span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+          <a class="mobile-menu__link" href="#projects">Projects</a>
+          <a class="mobile-menu__link" href="#write-ups">Write-ups</a>
+          <a class="mobile-menu__link" href="#experience">Skills</a>
+          <a class="mobile-menu__link" href="#about">About</a>
+          <a class="mobile-menu__link" href="#contact">Contact</a>
+        </nav>
+      </div>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        role="switch"
+        aria-checked="false"
+        aria-label="Light theme"
+        title="Toggle dark/light theme"
+      >
+        <span class="theme-toggle__track-fill" aria-hidden="true"></span>
+        <span class="theme-toggle__knob" aria-hidden="true">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" data-icon-state="a" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" data-icon-state="b" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.8"/>
+            <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M12.42 3.58l-1.06 1.06M4.64 11.36l-1.06 1.06"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
   <main>
     <header class="hero" id="about">
-      <h1>Osvaldo Marino</h1>
-      <p class="role">Cybersecurity student · Seeking Security Analyst / Security Engineer internships · Atlanta, GA</p>
-      <p class="school">Georgia State University · B.B.A. Computer Information Systems, Cybersecurity concentration · Expected Dec 2027</p>
-      <div class="intro">
-        <p>I'm a first-generation college student who builds, breaks and defends my own homelab. I used Greenbone to scan my Ubuntu server, fixed or contained every real finding, and rescanned to prove it. I run a Wazuh SIEM against an isolated attack lab and write down what it catches and what it misses. This website is served from that same server through an outbound-only Cloudflare Tunnel.</p>
+      <span class="hero__grain" aria-hidden="true"></span>
+      <div class="hero__copy">
+        <h1>Osvaldo Marino</h1>
+        <p class="hero__lead">Georgia State University cybersecurity student building and hardening a homelab — expected Dec 2027.</p>
+        <div class="links hero__actions">
+          <a class="cta-primary cta-primary--hero" href="#projects" data-magnetic>
+            <span class="cta-primary__label">View projects</span>
+            <span class="cta-primary__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="cta-secondary cta-secondary--hero" href="/blog/">Read the write-ups</a>
+          <a class="cta-secondary cta-icon--hero" href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+          </a>
+          <a class="cta-secondary cta-icon--hero" href="https://www.linkedin.com/in/omarino1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M13.6 1H2.4C1.63 1 1 1.63 1 2.4v11.2c0 .77.63 1.4 1.4 1.4h11.2c.77 0 1.4-.63 1.4-1.4V2.4c0-.77-.63-1.4-1.4-1.4ZM5.2 12.8H3.1V6.3h2.1v6.5ZM4.15 5.4a1.22 1.22 0 1 1 0-2.44 1.22 1.22 0 0 1 0 2.44ZM12.9 12.8h-2.1V9.55c0-.78-.01-1.78-1.08-1.78-1.09 0-1.25.85-1.25 1.72v3.31H6.37V6.3h2.01v.89h.03c.28-.53.97-1.09 1.99-1.09 2.13 0 2.5 1.4 2.5 3.22v3.48Z"/>
+            </svg>
+          </a>
+        </div>
       </div>
-      <p class="links">
-        <a href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/omarino1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
+      <aside class="hero-term" id="hero-terminal" aria-label="Homelab audit snapshot, October 2026">
+        <div class="hero-term__bar" aria-hidden="true">
+          <span class="hero-term__dots"><span></span><span></span><span></span></span>
+          <span>homelab · Oct 2026 snapshot</span>
+        </div>
+        <div class="hero-term__body">
+          <div class="hero-term__entry">
+            <div class="hero-term__line"><span class="hero-term__prompt" aria-hidden="true">host:</span><span class="hero-term__cmd">homelab · Ubuntu 24.04 LTS</span></div>
+            <p class="hero-term__out"><span class="hero-term__ok">9 → 0</span> real Greenbone findings (Oct 2026)</p>
+          </div>
+          <div class="hero-term__entry">
+            <div class="hero-term__line"><span class="hero-term__prompt" aria-hidden="true">exposure:</span><span class="hero-term__cmd">0 / 1,007 IPv4 TCP ports open</span></div>
+            <p class="hero-term__out">outbound Cloudflare Tunnel · Oct 2026 check</p>
+          </div>
+          <div class="hero-term__entry">
+            <div class="hero-term__line"><span class="hero-term__prompt" aria-hidden="true">SIEM:</span><span class="hero-term__cmd">Wazuh 4.14.9</span></div>
+            <p class="hero-term__out"><span class="hero-term__accent">3/3</span> boolean SQLi caught · 0 false matches<span class="hero-term__cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </aside>
     </header>
 
     <div class="section-head">
       <h2 id="glance-h">Results at a glance</h2>
-      <p class="note">From my own homelab tests, Oct 2026</p>
+      <p class="note">Measured results from my Ubuntu 24.04 homelab tests (Oct 2026 snapshot).</p>
+    </div>
+    <div class="stats-strip" id="stats-strip" role="list" aria-label="Key homelab test metrics">
+      <div class="stat-item" role="listitem" data-stat-type="countdown" data-from="9" data-to="0" aria-label="9 to 0 findings">
+        <span class="stat-item__num" aria-hidden="true">9 → 0</span>
+        <span class="stat-item__label" aria-hidden="true">Greenbone findings</span>
+      </div>
+      <div class="stat-item" role="listitem" data-stat-type="countup" data-prefix="0/" data-count-to="1007" aria-label="0 of 1,007 ports open">
+        <span class="stat-item__num" aria-hidden="true">0/1,007</span>
+        <span class="stat-item__label" aria-hidden="true">IPv4 TCP ports open</span>
+      </div>
+      <div class="stat-item" role="listitem" data-stat-type="pop" aria-label="3 of 3 SQLi caught">
+        <span class="stat-item__num" aria-hidden="true">3/3</span>
+        <span class="stat-item__label" aria-hidden="true">Boolean SQLi caught</span>
+      </div>
+      <div class="stat-item" role="listitem" data-stat-type="countup" data-count-to="29970" aria-label="29,970 requests with 0 false matches">
+        <span class="stat-item__num" aria-hidden="true">29,970</span>
+        <span class="stat-item__label" aria-hidden="true">Requests · 0 false matches</span>
+      </div>
     </div>
     <section class="glance-grid" aria-labelledby="glance-h">
       <article class="card glance">
         <h3><span class="stat">9</span> findings down to <span class="stat">0</span> real issues</h3>
-        <p>A Greenbone scan of my Ubuntu server found 9 Medium/Low issues. I fixed or contained each real one and proved the last leftover was a false positive.</p>
+        <p>Cut 9 Greenbone Medium/Low findings to 0 real issues on Ubuntu 24.04 by hardening OpenSSH, ufw, nginx, and sysctl, then proving the final Medium was a false positive.</p>
       </article>
       <article class="card glance">
         <h3><span class="stat">0</span> of <span class="stat">1,007</span> ports open from the internet</h3>
-        <p>An outside-in check of my home connection found 0 of 1,007 IPv4 TCP ports open. The site is reached through an outbound-only Cloudflare Tunnel.</p>
+        <p>Verified 0 of 1,007 IPv4 TCP ports open from the internet by routing this site through an outbound-only Cloudflare Tunnel with zero router port forwards.</p>
       </article>
       <article class="card glance">
-        <h3>Caught a missed SQL injection</h3>
-        <p>Custom Wazuh rules caught <span class="stat">3</span> of <span class="stat">3</span> boolean SQL injection payloads, with <span class="stat">0</span> false matches across <span class="stat">29,970</span> normal requests from my site's logs.</p>
+        <h3>Caught <span class="stat">3</span> of <span class="stat">3</span> missed SQL injections</h3>
+        <p>Caught <span class="stat">3</span> of <span class="stat">3</span> boolean SQLi payloads with <span class="stat">0</span> false matches across <span class="stat">29,970</span> real nginx requests by writing custom Wazuh rules 100100/100101.</p>
       </article>
       <article class="card glance">
-        <h3>Documented a simulated attack</h3>
-        <p>I ran a controlled, multi-stage attack against my isolated lab and wrote it up as a SOC incident report, including what the SIEM missed.</p>
-        <p class="more"><a href="/blog/simulated-attack-incident-report/">Read the incident report</a></p>
+        <h3>Graded Wazuh on a simulated attack</h3>
+        <p>Ran a multi-stage nmap, SQLi, XSS, and LFI chain against isolated DVWA/Juice Shop containers and documented every alert — plus the POST-body SQLi Wazuh missed.</p>
+        <p class="more"><a class="rm-cta" href="/blog/simulated-attack-incident-report/" data-read-more><span class="rm-text">Read the incident report<span class="rm-text__line" aria-hidden="true"></span></span><span class="rm-arrow" aria-hidden="true"><svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line class="rm-arrow__shaft" x1="1.5" y1="7" x2="11.5" y2="7"/><g class="rm-arrow__head"><path class="rm-arrow__top" d="M8.5 3.5 12.5 7"/><path class="rm-arrow__bot" d="M8.5 10.5 12.5 7"/></g></svg></span></a></p>
       </article>
     </section>
 
@@ -95,102 +238,150 @@
       </section>
     </div>
 
-    <div class="section-head" id="projects">
-      <h2 id="projects-h">Projects</h2>
-      <p class="note">Three projects from my homelab, each with a full write-up. Numbers are from tests I ran in October 2026. They are a snapshot, not live monitoring.</p>
-    </div>
-    <section class="grid" aria-labelledby="projects-h">
-      <article class="card project" id="proj-hardening">
-        <p class="meta">Vulnerability management · Oct 20, 2026</p>
-        <h3><a href="/blog/hardening-my-homelab/">Hardening my homelab: 9 findings to 0</a></h3>
-        <p>Greenbone found 6 Medium and 3 Low issues on my Ubuntu server. I fixed or contained each real one, rescanned with the same settings, and proved the last Medium was a false positive.</p>
-        <div class="tags">
-          <span class="tag">Greenbone/OpenVAS</span>
-          <span class="tag">OpenSSH</span>
-          <span class="tag">ufw</span>
-          <span class="tag">nginx</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Tailscale</span>
-          <span class="tag">sysctl</span>
+    <section class="work-section" id="projects" aria-labelledby="projects-h">
+      <div class="blog-head">
+        <div class="section-head">
+          <h2 id="projects-h">Projects &amp; Write-ups</h2>
+          <p class="note">Three homelab projects and one simulated-attack incident report, each backed by Oct 2026 test numbers and sanitized configs on <a href="https://github.com/oemarino/homelab" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
         </div>
-        <p class="more"><a href="/blog/hardening-my-homelab/">Read the write-up</a></p>
-      </article>
-      <article class="card project" id="proj-soc">
-        <p class="meta">Detection &amp; SIEM · Oct 20, 2026</p>
-        <h3><a href="/blog/home-soc-with-wazuh/">Building a home SOC with Wazuh</a></h3>
-        <p>I deployed a single-node Wazuh 4.14.9 SIEM, attacked my own isolated lab, and recorded what it detected. That includes a SQL injection it missed.</p>
-        <div class="tags">
-          <span class="tag">Wazuh</span>
-          <span class="tag">Docker</span>
-          <span class="tag">DVWA</span>
-          <span class="tag">OWASP Juice Shop</span>
-          <span class="tag">nginx</span>
-          <span class="tag">MITRE ATT&amp;CK</span>
+        <div class="blog-search" id="blog-search" data-open="false" data-placeholder="hide">
+          <div class="blog-search__shell" id="blog-search-shell">
+            <button
+              type="button"
+              class="blog-search__trigger"
+              id="blog-search-trigger"
+              aria-expanded="false"
+              aria-controls="blog-search-input"
+              aria-label="Search posts"
+            >
+              <svg class="blog-search__icon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.2"/>
+                <path d="m12 12 3.6 3.6"/>
+              </svg>
+            </button>
+            <input
+              type="search"
+              class="blog-search__input"
+              id="blog-search-input"
+              placeholder="Search posts…"
+              aria-label="Search projects and write-ups"
+              autocomplete="off"
+              tabindex="-1"
+            >
+            <button
+              type="button"
+              class="blog-search__clear"
+              id="blog-search-clear"
+              aria-label="Clear search"
+              tabindex="-1"
+            >
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8"/>
+              </svg>
+            </button>
+          </div>
         </div>
-        <p class="more"><a href="/blog/home-soc-with-wazuh/">Read the write-up</a></p>
-      </article>
-      <article class="card project" id="proj-hosting">
-        <p class="meta">Secure hosting · Oct 20, 2026</p>
-        <h3><a href="/blog/zero-open-ports-website/">Hardened self-hosting with a Cloudflare Tunnel</a></h3>
-        <p>This site runs on my homelab server in a locked-down nginx container. The server connects out to Cloudflare, so my router has no port forward for the site.</p>
-        <div class="tags">
-          <span class="tag">Docker</span>
-          <span class="tag">nginx-unprivileged</span>
-          <span class="tag">Cloudflare Tunnel</span>
-          <span class="tag">Content Security Policy</span>
-          <span class="tag">ufw</span>
-        </div>
-        <p class="more"><a href="/blog/zero-open-ports-website/">Read the write-up</a></p>
-      </article>
-    </section>
+      </div>
 
-    <div class="section-head" id="write-ups">
-      <h2 id="writeups-h">Write-ups</h2>
-      <p class="note">Hands-on write-ups from my cybersecurity homelab. Sanitized configs are on <a href="https://github.com/oemarino/homelab" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-    </div>
-    <section class="posts" aria-labelledby="writeups-h">
-      <article class="card post">
-        <h3><a href="/blog/hardening-my-homelab/">Hardening my homelab: 9 findings to 0</a></h3>
-        <p class="when">October 20, 2026</p>
-        <p>Greenbone found 6 Medium and 3 Low issues on my server. I fixed or contained every real one and proved the last one is a false positive.</p>
-      </article>
-      <article class="card post">
-        <h3><a href="/blog/home-soc-with-wazuh/">Building a home SOC with Wazuh</a></h3>
-        <p class="when">October 20, 2026</p>
-        <p>I deployed Wazuh, attacked my own isolated lab, and wrote down what the SIEM caught, including the SQL injection it missed.</p>
-      </article>
-      <article class="card post">
-        <h3><a href="/blog/zero-open-ports-website/">Hosting a hardened website from home with zero open ports</a></h3>
-        <p class="when">October 20, 2026</p>
-        <p>This site runs on my homelab server, but my router has no port forward for it. Here's the container, header and tunnel setup.</p>
-      </article>
-      <article class="card post">
-        <h3><a href="/blog/simulated-attack-incident-report/">Incident report: attacking my own lab and grading my SIEM</a></h3>
-        <p class="when">October 26, 2026</p>
-        <p>I ran a controlled recon + SQLi/XSS/LFI attack chain against my isolated lab and wrote it up like a real SOC case, gaps included.</p>
-      </article>
+      <div class="work-tabs" role="tablist" aria-label="Filter projects and write-ups" id="work-tabs">
+        <span class="work-tabs__pill" aria-hidden="true"></span>
+        <button type="button" class="work-tabs__tab is-pill-under" role="tab" id="tab-all" aria-selected="true" aria-controls="work-panel" tabindex="0" data-filter="all">All</button>
+        <button type="button" class="work-tabs__tab" role="tab" id="tab-projects" aria-selected="false" aria-controls="work-panel" tabindex="-1" data-filter="projects">Projects</button>
+        <button type="button" class="work-tabs__tab" role="tab" id="tab-labs" aria-selected="false" aria-controls="work-panel" tabindex="-1" data-filter="labs">Labs</button>
+        <button type="button" class="work-tabs__tab" role="tab" id="tab-writeups" aria-selected="false" aria-controls="work-panel" tabindex="-1" data-filter="write-ups">Write-ups</button>
+      </div>
+
+      <div id="work-panel">
+        <div class="grid" id="work-grid">
+          <article class="card project" id="proj-hardening" data-categories="projects labs">
+            <p class="meta">Vulnerability management · Oct 20, 2026</p>
+            <p class="project__metric">9 → 0 findings</p>
+            <h3><a class="card-stretch-link" href="/blog/hardening-my-homelab/">Hardening my homelab: 9 findings to 0</a></h3>
+            <p>Reduced 6 Medium and 3 Low Greenbone findings to 0 real issues on Ubuntu 24.04 by hardening OpenSSH, ufw, nginx, and Tailscale, rescanning with identical settings, and proving the final Medium was a false positive.</p>
+            <div class="tags">
+              <span class="tag">Greenbone/OpenVAS</span>
+              <span class="tag">OpenSSH</span>
+              <span class="tag">ufw</span>
+              <span class="tag">nginx</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Tailscale</span>
+              <span class="tag">sysctl</span>
+            </div>
+            <p class="project__cta rm-cta" data-read-more aria-hidden="true"><span class="rm-text">Read the write-up<span class="rm-text__line"></span></span><span class="rm-arrow"><svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line class="rm-arrow__shaft" x1="1.5" y1="7" x2="11.5" y2="7"/><g class="rm-arrow__head"><path class="rm-arrow__top" d="M8.5 3.5 12.5 7"/><path class="rm-arrow__bot" d="M8.5 10.5 12.5 7"/></g></svg></span></p>
+          </article>
+          <article class="card project" id="proj-soc" data-categories="projects labs">
+            <p class="meta">Detection &amp; SIEM · Oct 20, 2026</p>
+            <p class="project__metric">3/3 SQLi caught</p>
+            <h3><a class="card-stretch-link" href="/blog/home-soc-with-wazuh/">Building a home SOC with Wazuh</a></h3>
+            <p>Caught SSH brute-force, /etc FIM changes, and UNION SQLi on a single-node Wazuh 4.14.9 SIEM, and exposed a boolean SQLi blind spot by attacking isolated DVWA and OWASP Juice Shop containers.</p>
+            <div class="tags">
+              <span class="tag">Wazuh</span>
+              <span class="tag">Docker</span>
+              <span class="tag">DVWA</span>
+              <span class="tag">OWASP Juice Shop</span>
+              <span class="tag">nginx</span>
+              <span class="tag">MITRE ATT&amp;CK</span>
+            </div>
+            <p class="project__cta rm-cta" data-read-more aria-hidden="true"><span class="rm-text">Read the write-up<span class="rm-text__line"></span></span><span class="rm-arrow"><svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line class="rm-arrow__shaft" x1="1.5" y1="7" x2="11.5" y2="7"/><g class="rm-arrow__head"><path class="rm-arrow__top" d="M8.5 3.5 12.5 7"/><path class="rm-arrow__bot" d="M8.5 10.5 12.5 7"/></g></svg></span></p>
+          </article>
+          <article class="card project" id="proj-hosting" data-categories="projects">
+            <p class="meta">Secure hosting · Oct 20, 2026</p>
+            <p class="project__metric">0 / 1,007 ports open</p>
+            <h3><a class="card-stretch-link" href="/blog/zero-open-ports-website/">Hardened self-hosting with a Cloudflare Tunnel</a></h3>
+            <p>Served this site with 0 of 1,007 IPv4 TCP ports open by running nginx-unprivileged in a read-only Docker container behind an outbound-only Cloudflare Tunnel and strict CSP.</p>
+            <div class="tags">
+              <span class="tag">Docker</span>
+              <span class="tag">nginx-unprivileged</span>
+              <span class="tag">Cloudflare Tunnel</span>
+              <span class="tag">Content Security Policy</span>
+              <span class="tag">ufw</span>
+            </div>
+            <p class="project__cta rm-cta" data-read-more aria-hidden="true"><span class="rm-text">Read the write-up<span class="rm-text__line"></span></span><span class="rm-arrow"><svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line class="rm-arrow__shaft" x1="1.5" y1="7" x2="11.5" y2="7"/><g class="rm-arrow__head"><path class="rm-arrow__top" d="M8.5 3.5 12.5 7"/><path class="rm-arrow__bot" d="M8.5 10.5 12.5 7"/></g></svg></span></p>
+          </article>
+        </div>
+
+        <div class="writeups-list" id="write-ups">
+          <div class="writeups-list__head">
+            <a class="writeups-list__all" href="/blog/">Browse all write-ups →</a>
+          </div>
+          <article class="writeup-row" data-categories="labs write-ups">
+            <div class="writeup-row__main">
+              <div class="writeup-row__top">
+                <h3><a class="card-stretch-link" href="/blog/simulated-attack-incident-report/">Incident report: attacking my own lab and grading my SIEM</a></h3>
+                <span class="writeup-row__date">October 26, 2026</span>
+              </div>
+              <p class="writeup-row__blurb">Triggered level-12 custom SQLi alerts across a multi-stage nmap, SQLi, XSS, and LFI chain on isolated DVWA/Juice Shop containers, and documented the POST-body SQLi Wazuh missed.</p>
+            </div>
+            <span class="writeup-row__arrow" data-read-more aria-hidden="true"><span class="rm-arrow"><svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line class="rm-arrow__shaft" x1="1.5" y1="7" x2="11.5" y2="7"/><g class="rm-arrow__head"><path class="rm-arrow__top" d="M8.5 3.5 12.5 7"/><path class="rm-arrow__bot" d="M8.5 10.5 12.5 7"/></g></svg></span></span>
+          </article>
+        </div>
+      </div>
+
+      <p class="card blog-search-empty" id="blog-search-empty" hidden>No write-ups match that search.</p>
+      <span class="sr-only" id="blog-live" aria-live="polite" aria-atomic="true"></span>
     </section>
 
     <div class="section-head" id="experience">
       <h2 id="experience-h">Experience, education &amp; skills</h2>
+      <p class="note">Every skill below links to a homelab write-up, repo config, or completed lab.</p>
     </div>
     <section class="card panel" aria-labelledby="experience-h">
       <h3 class="sub first">Skills, and where I've used them</h3>
       <table>
         <thead><tr><th>Area</th><th>What I've done</th><th>Evidence</th></tr></thead>
         <tbody>
-          <tr><td>Linux administration</td><td>Ubuntu Server 24.04, OpenSSH crypto hardening, ufw, sysctl, safe changes on a live server</td><td><a href="/blog/hardening-my-homelab/">Hardening write-up</a></td></tr>
-          <tr><td>Vulnerability management</td><td>Greenbone/OpenVAS scans, fixes, rescans, false-positive analysis, residual-risk notes</td><td><a href="/blog/hardening-my-homelab/">Hardening write-up</a></td></tr>
-          <tr><td>SIEM &amp; incident triage</td><td>Wazuh deployment, detection testing, file integrity monitoring, alert triage, MITRE ATT&amp;CK mapping</td><td><a href="/blog/home-soc-with-wazuh/">Wazuh write-up</a>, <a href="https://tryhackme.com/p/osvaldomarino82" target="_blank" rel="noopener noreferrer">TryHackMe SOC Level 1</a></td></tr>
-          <tr><td>Network security</td><td>Outbound-only Cloudflare Tunnel, Tailscale-only access rules, outside-in exposure checks</td><td><a href="/blog/zero-open-ports-website/">Hosting write-up</a></td></tr>
-          <tr><td>Containers &amp; web</td><td>Docker, nginx, least-privilege containers, CSP and security headers, DVWA/Juice Shop lab</td><td><a href="https://github.com/oemarino/homelab" target="_blank" rel="noopener noreferrer">homelab repo</a></td></tr>
+          <tr><td>Linux administration</td><td>Ubuntu Server 24.04, OpenSSH crypto hardening, ufw, sysctl, safe changes on a live server</td><td><a href="/blog/hardening-my-homelab/">See the evidence</a></td></tr>
+          <tr><td>Vulnerability management</td><td>Greenbone/OpenVAS scans, fixes, rescans, false-positive analysis, residual-risk notes</td><td><a href="/blog/hardening-my-homelab/">Read the write-up</a></td></tr>
+          <tr><td>SIEM &amp; incident triage</td><td>Wazuh deployment, detection testing, file integrity monitoring, alert triage, MITRE ATT&amp;CK mapping</td><td><a href="/blog/home-soc-with-wazuh/">Read the write-up</a>, <a href="https://tryhackme.com/p/osvaldomarino82" target="_blank" rel="noopener noreferrer">View TryHackMe profile</a></td></tr>
+          <tr><td>Network security</td><td>Outbound-only Cloudflare Tunnel, Tailscale-only access rules, outside-in exposure checks</td><td><a href="/blog/zero-open-ports-website/">Read the write-up</a></td></tr>
+          <tr><td>Containers &amp; web</td><td>Docker, nginx, least-privilege containers, CSP and security headers, DVWA/Juice Shop lab</td><td><a href="https://github.com/oemarino/homelab" target="_blank" rel="noopener noreferrer">Browse homelab configs</a></td></tr>
         </tbody>
       </table>
       <div class="two">
         <div>
           <h3 class="sub">Experience</h3>
           <ul class="plain">
-            <li><strong>Cybersecurity homelab</strong>, self-directed · 2026 – Present<br>Build, harden and monitor the Ubuntu server that hosts this site. See <a href="#projects">Projects</a>.</li>
+            <li><strong>Cybersecurity homelab</strong>, self-directed · 2026 – Present<br>Hardened Ubuntu 24.04 (9 → 0 Greenbone findings), deployed Wazuh 4.14.9 with custom SQLi rules, and self-host this site with 0 open ports via Cloudflare Tunnel.</li>
           </ul>
         </div>
         <div>
@@ -204,21 +395,21 @@
 
     <section class="card panel" id="server" aria-labelledby="server-h">
       <h2 id="server-h">This site is self-hosted on my homelab</h2>
-      <p>My own server, at home. No hosting company or cloud provider. I set it up, secure it and monitor it myself.</p>
+      <p>Served from my Ubuntu 24.04 box at home in a read-only Docker container behind an outbound Cloudflare Tunnel — no cloud host, no router port forwards.</p>
       <div class="two">
         <dl>
-          <dt>Status</dt><dd><span class="live">Online</span>. It served the page you're reading now.</dd>
+          <dt>Status</dt><dd><span class="live">Online</span> · serving this page over an outbound Cloudflare Tunnel</dd>
           <dt>Operating system</dt><dd>Ubuntu Server 24.04 LTS</dd>
           <dt>Hardware</dt><dd>Intel Core i5-6500T (4 cores) · 16 GB RAM</dd>
-          <dt>Monitoring</dt><dd>Wazuh SIEM agent on the server</dd>
+          <dt>Monitoring</dt><dd>Wazuh 4.14.9 SIEM agent with real-time /etc FIM</dd>
         </dl>
         <dl>
-          <dt>Web server</dt><dd>nginx in a locked-down Docker container (non-root, read-only)</dd>
-          <dt>Delivery</dt><dd>Cloudflare Tunnel, outbound only. No port forward for the site on my router</dd>
-          <dt>Exposure check</dt><dd>0 of 1,007 IPv4 TCP ports open in an outside-in check Oct 20, 2026</dd>
+          <dt>Web server</dt><dd>nginx-unprivileged in a non-root, read-only Docker container</dd>
+          <dt>Delivery</dt><dd>Outbound-only Cloudflare Tunnel with 0 router port forwards</dd>
+          <dt>Exposure check</dt><dd>0 of 1,007 IPv4 TCP ports open in an outside-in check (Oct 20, 2026)</dd>
         </dl>
       </div>
-      <p class="follow">The same server also runs my Wazuh SIEM and an isolated practice lab. <a href="/blog/zero-open-ports-website/">Read how I host this site</a>.</p>
+      <p class="follow">The same i5-6500T Ubuntu server runs Wazuh 4.14.9 and an isolated DVWA/Juice Shop Docker lab. <a href="/blog/zero-open-ports-website/">Read the hosting write-up</a>.</p>
     </section>
 
     <section class="card panel contact-panel" id="contact" aria-labelledby="contact-h">
@@ -226,6 +417,30 @@
       <ul class="contact">
         <li>GitHub: <a href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer">github.com/oemarino</a></li>
         <li>LinkedIn: <a href="https://www.linkedin.com/in/omarino1" target="_blank" rel="noopener noreferrer">linkedin.com/in/omarino1</a></li>
+        <li class="contact-email">
+          <span>Email:</span>
+          <div class="hold-copy-wrap">
+            <button
+              type="button"
+              class="hold-copy"
+              id="hold-copy-email"
+              data-state="idle"
+              aria-describedby="hold-copy-hint"
+            >
+              <span class="hold-copy__fill" aria-hidden="true"></span>
+              <span class="hold-copy__fill-done" aria-hidden="true"></span>
+              <span class="hold-copy__labels" aria-hidden="true">
+                <span class="hold-copy__label hold-copy__label--idle">Hold to copy email</span>
+                <span class="hold-copy__label hold-copy__label--holding">Keep holding…</span>
+                <span class="hold-copy__label hold-copy__label--done">Copied ✓</span>
+              </span>
+              <span class="sr-only">Hold to copy email address, or click to reveal</span>
+            </button>
+            <span class="hold-copy__hint" id="hold-copy-hint">Hold 1.2s to copy · click to reveal</span>
+            <span class="hold-copy__reveal" id="hold-copy-reveal" hidden></span>
+            <span class="sr-only" id="hold-copy-live" aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </li>
       </ul>
     </section>
   </main>
@@ -233,5 +448,61 @@
 <footer>
   <p>Osvaldo Marino · Cybersecurity student · Atlanta, GA</p>
 </footer>
+<svg class="goo-fab-svg" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fab-goo-filter" x="-35%" y="-560%" width="170%" height="700%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7.5" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+<div class="goo-fab" id="goo-fab" data-open="false">
+  <div class="goo-fab__goo" aria-hidden="true">
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--main"></span>
+  </div>
+  <div class="goo-fab__list" id="goo-fab-list" hidden>
+    <a class="goo-fab__action" href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">GitHub</span>
+    </a>
+    <a class="goo-fab__action" href="/blog/" aria-label="Blog">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h10v11H3zM5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">Blog</span>
+    </a>
+    <a class="goo-fab__action" href="#contact" aria-label="Contact">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.2 5.5 4.3 5.5-4.3"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">Contact</span>
+    </a>
+  </div>
+  <button type="button" class="goo-fab__toggle" id="goo-fab-toggle" aria-expanded="false" aria-controls="goo-fab-list" aria-label="Quick actions">
+    <svg class="goo-fab__plus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 4v12M4 10h12"/>
+    </svg>
+  </button>
+</div>
+<script src="/js/icon-swap.js" defer></script>
+<script src="/js/toast.js" defer></script>
+<script src="/js/theme-toggle.js" defer></script>
+<script src="/js/sticky-header.js" defer></script>
+<script src="/js/nav-dropdown.js" defer></script>
+<script src="/js/mobile-nav.js" defer></script>
+<script src="/js/mobile-fab.js" defer></script>
+<script src="/js/hold-copy-email.js" defer></script>
+<script src="/js/magnetic-cta.js" defer></script>
+<script src="/js/hero-terminal.js" defer></script>
+<script src="/js/work-filter.js" defer></script>
+<script src="/js/blog-search.js" defer></script>
+<script src="/js/card-tilt.js" defer></script>
+<script src="/js/stats-pop.js" defer></script>
+<script src="/js/text-reveal.js" defer></script>
+<script src="/js/hero-shimmer.js" defer></script>
+<script src="/js/edge-glow.js" defer></script>
+<script src="/js/read-more-arrow.js" defer></script>
+<script src="/js/stagger-reveal.js" defer></script>
+<script src="/js/hero-parallax.js" defer></script>
 </body>
 </html>

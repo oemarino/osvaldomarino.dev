@@ -7,7 +7,7 @@
           <div class="k">The idea</div>
           <h2>Let the server dial out instead of letting the internet dial in</h2>
           <p>A <strong>Cloudflare Tunnel</strong> (<code>cloudflared</code>) on the server opens an <em>outbound</em> connection to Cloudflare. Visitors connect to Cloudflare over HTTPS, and Cloudflare passes requests down that tunnel to a web container listening only on <code>127.0.0.1</code>. There’s no inbound port to scan, no port forward on the router, and no firewall rule to get wrong.</p>
-          <pre><code>Visitor ──HTTPS──▶ Cloudflare ◀──outbound tunnel── cloudflared ──▶ localhost-only port ──▶ nginx container</code></pre>
+          <pre data-lang="Architecture"><code>Visitor ──HTTPS──▶ Cloudflare ◀──outbound tunnel── cloudflared ──▶ localhost-only port ──▶ nginx container</code></pre>
      </section>
      <section class="prose">
           <div class="k">The container</div>
@@ -24,7 +24,7 @@
           <div class="k">The headers</div>
           <h2>A strict Content Security Policy</h2>
           <p>Every response carries <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, a Referrer-Policy, a Permissions-Policy and Cross-Origin-Opener-Policy. The CSP starts from <code>default-src 'none'</code> and allows only what the site needs:</p>
-          <pre><code>default-src 'none'; script-src 'self'; style-src 'unsafe-inline';
+          <pre data-lang="HTTP / CSP"><code>default-src 'none'; script-src 'self'; style-src 'unsafe-inline';
 img-src 'self' data:; font-src 'self'; base-uri 'none';
 form-action 'none'; frame-ancestors 'none'</code></pre>
           <p>Because inline scripts are blocked, all of this site’s JavaScript, including the Windows 7 desktop and the simulated Command Prompt, lives in small same-origin files. It’s also progressive enhancement: with JavaScript off, every word on the page is still visible.</p>

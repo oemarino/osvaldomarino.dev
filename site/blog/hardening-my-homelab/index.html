@@ -6,6 +6,7 @@
 <title>Hardening my homelab: 9 findings to 0 | Osvaldo Marino</title>
 <meta name="description" content="How I took a Greenbone/OpenVAS scan of my homelab server from 9 Medium/Low findings to 0 real findings, with the before/after numbers.">
 <meta name="author" content="Osvaldo Marino">
+<script src="/js/theme-init.js"></script>
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -13,27 +14,132 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="wrap">
-  <header class="site">
+<header class="site-header" id="site-header" data-scrolled="false">
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+  <div class="site-header__inner">
     <a class="mark" href="/">osvaldomarino.dev</a>
-    <nav aria-label="Primary">
-      <a href="/">About</a>
-      <a href="/#projects">Projects</a>
-      <a href="/#experience">Experience</a>
-      <a href="/blog/">Write-ups</a>
-      <a href="/#contact">Contact</a>
-    </nav>
-  </header>
+    <div class="header-actions">
+      <nav class="nav-desktop" id="nav-desktop" aria-label="Primary">
+        <div class="nav-dropdown" id="nav-work-dropdown">
+          <button
+            type="button"
+            class="nav-dropdown__trigger"
+            id="nav-work-trigger"
+            data-nav-active="true"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            aria-controls="nav-work-menu"
+          >
+            <span>Work</span>
+            <svg class="nav-dropdown__chev" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 4.25 6 7.75l3.5-3.5"/>
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" id="nav-work-menu" role="menu" aria-labelledby="nav-work-trigger" hidden>
+            <a class="nav-dropdown__item" role="menuitem" href="/#projects">
+              <span class="nav-dropdown__item-title">Projects</span>
+              <span class="nav-dropdown__item-sub">Homelab builds &amp; results</span>
+            </a>
+            <a class="nav-dropdown__item" role="menuitem" href="/#projects">
+              <span class="nav-dropdown__item-title">Labs</span>
+              <span class="nav-dropdown__item-sub">Wazuh SIEM &amp; attack range</span>
+            </a>
+            <a class="nav-dropdown__item" role="menuitem" href="/blog/">
+              <span class="nav-dropdown__item-title">Write-ups</span>
+              <span class="nav-dropdown__item-sub">Full technical archive</span>
+            </a>
+          </div>
+        </div>
+        <a href="/#experience">Skills</a>
+        <a href="/#about">About</a>
+        <a href="/#contact">Contact</a>
+        <span class="nav-desktop__indicator" aria-hidden="true"></span>
+      </nav>
+      <a class="header-icon-link" href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      <a class="header-icon-link" href="https://www.linkedin.com/in/omarino1" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M13.6 1H2.4C1.63 1 1 1.63 1 2.4v11.2c0 .77.63 1.4 1.4 1.4h11.2c.77 0 1.4-.63 1.4-1.4V2.4c0-.77-.63-1.4-1.4-1.4ZM5.2 12.8H3.1V6.3h2.1v6.5ZM4.15 5.4a1.22 1.22 0 1 1 0-2.44 1.22 1.22 0 0 1 0 2.44ZM12.9 12.8h-2.1V9.55c0-.78-.01-1.78-1.08-1.78-1.09 0-1.25.85-1.25 1.72v3.31H6.37V6.3h2.01v.89h.03c.28-.53.97-1.09 1.99-1.09 2.13 0 2.5 1.4 2.5 3.22v3.48Z"/>
+        </svg>
+      </a>
+      <div class="nav-mobile">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-haspopup="true"
+          aria-label="Open navigation menu"
+        >
+          <span class="icon-swap" aria-hidden="true">
+            <svg class="icon-swap__svg" data-icon-state="a" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/>
+            </svg>
+            <svg class="icon-swap__svg" data-icon-state="b" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l10 10M14 4L4 14"/>
+            </svg>
+          </span>
+        </button>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+          <a class="mobile-menu__link" href="/#projects">Projects</a>
+          <a class="mobile-menu__link" href="/blog/">Write-ups</a>
+          <a class="mobile-menu__link" href="/#experience">Skills</a>
+          <a class="mobile-menu__link" href="/#about">About</a>
+          <a class="mobile-menu__link" href="/#contact">Contact</a>
+        </nav>
+      </div>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        role="switch"
+        aria-checked="false"
+        aria-label="Light theme"
+        title="Toggle dark/light theme"
+      >
+        <span class="theme-toggle__track-fill" aria-hidden="true"></span>
+        <span class="theme-toggle__knob" aria-hidden="true">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" data-icon-state="a" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" data-icon-state="b" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.8"/>
+            <path d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M12.42 3.58l-1.06 1.06M4.64 11.36l-1.06 1.06"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
   <main id="content">
-    <article class="card article-card">
+    <div class="post-layout">
+      <article class="card article-card" id="post-article">
 <header>
-      <div class="meta"><span class="pill">Vulnerability management</span><span><time datetime="2026-10-20">October 20, 2026</time></span><span>· Osvaldo Marino</span><span class="hist">Results are a snapshot from tests on Oct 20, 2026</span></div>
+      <div class="meta"><span class="pill">Vulnerability management</span><span><time datetime="2026-10-20">October 20, 2026</time></span><span>· 3 min read</span><span>· Osvaldo Marino</span><span class="hist">Results are a snapshot from tests on Oct 20, 2026</span></div>
       <h1>Hardening my homelab: 9 findings to 0</h1>
       <p class="lead">I pointed a vulnerability scanner at my own homelab server, fixed what it found, and scanned again. Here are the real numbers, including the one finding I couldn’t make disappear and why that’s okay.</p>
+           <div class="post-tags"><span class="tag">Greenbone/OpenVAS</span><span class="tag">OpenSSH</span><span class="tag">ufw</span><span class="tag">nginx</span><span class="tag">Docker</span><span class="tag">Tailscale</span></div>
      </header>
+      <details class="post-toc-mobile">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#same-scanner-same-target-before-and-after">Same scanner, same target, before and after</a></li>
+          <li><a href="#what-i-changed">What I changed</a></li>
+          <li><a href="#proving-a-false-positive">Proving a false positive</a></li>
+          <li><a href="#changing-a-live-server-safely">Changing a live server safely</a></li>
+          <li><a href="#what-i-learned">What I learned</a></li>
+        </ol>
+      </details>
      <section class="prose">
           <div class="k">The scan</div>
-          <h2>Same scanner, same target, before and after</h2>
+          <h2 id="same-scanner-same-target-before-and-after">Same scanner, same target, before and after</h2>
           <p>The server runs Ubuntu Server 24.04 with OpenSSH, a game-server panel (AMP), Webmin and Docker. I scanned it with <strong>Greenbone Community Edition (OpenVAS)</strong> using the “Full and fast” config across all TCP ports plus the Nmap top 100 UDP ports, and filtered both reports the same way (QoD ≥ 70, no overrides).</p>
           <div class="tbl"><table>
             <thead><tr><th>Severity</th><th>Before</th><th>After</th></tr></thead>
@@ -49,7 +155,7 @@
      </section>
      <section class="prose">
           <div class="k">The fixes</div>
-          <h2>What I changed</h2>
+          <h2 id="what-i-changed">What I changed</h2>
           <ul>
             <li><strong>Weak SSH MACs (Low).</strong> I added an sshd drop-in with explicit strong <code>MACs</code>, <code>KexAlgorithms</code> (post-quantum hybrid <code>sntrup761x25519</code> first) and <code>Ciphers</code>. I validated it with <code>sshd -t</code>, reloaded instead of restarting, and tested a new login before closing my old session. Now <!--email_off--><code>ssh -m umac-64@openssh.com</code><!--/email_off--> gets “no matching MAC found”.</li>
             <li><strong>Cleartext panel login over HTTP (Medium).</strong> I put a hardened nginx TLS reverse proxy in front of the panel (TLS 1.2/1.3, ECDHE + AEAD ciphers, HSTS, non-root and read-only container). The firewall now drops plain HTTP except from localhost and the encrypted Tailscale network.</li>
@@ -60,12 +166,12 @@
      </section>
      <section class="prose">
           <div class="k">The last Medium</div>
-          <h2>Proving a false positive</h2>
+          <h2 id="proving-a-false-positive">Proving a false positive</h2>
           <p>Greenbone reported “Linux Home Folder Accessible” because a request for <code>/.ssh/known_hosts</code> returned HTTP 200. The panel is a single-page app that returns its login page for <em>every</em> unknown path, so a 200 doesn’t mean a file was served, and no <code>known_hosts</code> content ever came back. When I moved the panel behind the HTTPS proxy, the finding moved with it to the new port. That confirms it comes from the app’s routing, not the filesystem. I documented it and accepted it rather than hiding it.</p>
      </section>
      <section class="prose">
           <div class="k">How I worked</div>
-          <h2>Changing a live server safely</h2>
+          <h2 id="changing-a-live-server-safely">Changing a live server safely</h2>
           <ul>
             <li>I backed up every file before touching it and changed one control at a time.</li>
             <li>After each change I checked that my SSH session still worked and the panel still loaded.</li>
@@ -75,7 +181,7 @@
      </section>
      <section class="prose learned">
           <div class="k">What I learned</div>
-          <h2>What I learned</h2>
+          <h2 id="what-i-learned">What I learned</h2>
           <ul>
             <li><strong>“0 Critical/High” isn’t the finish line.</strong> The Medium and Low items (cleartext logins, weak crypto, info leaks) are exactly what an attacker chains together.</li>
             <li><strong>When you can’t fix it, contain it.</strong> Limiting a weak service to a VPN-only path is a legitimate control, as long as you write down the residual risk.</li>
@@ -84,16 +190,106 @@
           </ul>
      </section>
 
-      <nav class="post-nav" aria-label="Post">
-        <span><a href="/blog/">← All write-ups</a></span>
-        <span><a href="/blog/home-soc-with-wazuh/">Building a home SOC with Wazuh →</a></span>
+        <div class="useful-bar">
+          <button
+            type="button"
+            class="useful-heart"
+            id="useful-heart"
+            aria-pressed="false"
+            data-slug="hardening-my-homelab"
+          >
+            <span class="useful-heart__icon" aria-hidden="true">
+              <svg class="useful-heart__svg" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                <defs>
+                  <clipPath id="heart-liquid-clip">
+                    <path d="M16 27.6C16 27.6 4.4 20.1 4.4 11.4c0-3.7 2.9-6.6 6.5-6.6 2.1 0 4 1 5.1 2.7 1.1-1.7 3-2.7 5.1-2.7 3.6 0 6.5 2.9 6.5 6.6 0 8.7-11.6 16.2-11.6 16.2Z"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#heart-liquid-clip)">
+                  <path class="useful-heart__liquid-back" d="M-4 30 L36 30 L36 34 L-4 34 Z"/>
+                  <path class="useful-heart__liquid" d="M-4 30 L36 30 L36 34 L-4 34 Z"/>
+                </g>
+                <path class="useful-heart__outline" d="M16 27.6C16 27.6 4.4 20.1 4.4 11.4c0-3.7 2.9-6.6 6.5-6.6 2.1 0 4 1 5.1 2.7 1.1-1.7 3-2.7 5.1-2.7 3.6 0 6.5 2.9 6.5 6.6 0 8.7-11.6 16.2-11.6 16.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="useful-heart__label">Found this useful</span>
+          </button>
+          <span class="useful-bar__note" id="useful-note">Saved locally in this browser</span>
+        </div>
+        <nav class="post-pager" aria-label="Adjacent write-ups">
+        <div class="post-pager__spacer" aria-hidden="true"></div>
+        <a class="post-pager__card post-pager__card--next" href="/blog/home-soc-with-wazuh/">
+          <span class="post-pager__dir">Next →</span>
+          <span class="post-pager__title">Building a home SOC with Wazuh</span>
+        </a>
+        </nav>
+        <p class="post-back"><a href="/blog/">← Back to all write-ups</a></p>
+      </article>
+    <aside class="post-toc-rail" aria-label="Table of contents">
+      <nav class="post-toc" id="post-toc-nav">
+        <p class="post-toc__title">On this page</p>
+        <ol>
+          <li><a href="#same-scanner-same-target-before-and-after">Same scanner, same target, before and after</a></li>
+          <li><a href="#what-i-changed">What I changed</a></li>
+          <li><a href="#proving-a-false-positive">Proving a false positive</a></li>
+          <li><a href="#changing-a-live-server-safely">Changing a live server safely</a></li>
+          <li><a href="#what-i-learned">What I learned</a></li>
+        </ol>
       </nav>
-    </article>
+    </aside>
+    </div>
   </main>
 </div>
 <footer>
   <p>This site is self-hosted on my homelab server. <a href="/blog/zero-open-ports-website/">How I host it</a>.</p>
   <p style="margin-top:.45rem">Osvaldo Marino · Cybersecurity student · Atlanta, GA</p>
 </footer>
+<svg class="goo-fab-svg" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fab-goo-filter" x="-35%" y="-560%" width="170%" height="700%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7.5" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+      <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+    </filter>
+  </defs>
+</svg>
+<div class="goo-fab" id="goo-fab" data-open="false">
+  <div class="goo-fab__goo" aria-hidden="true">
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--item"></span>
+    <span class="goo-fab__blob goo-fab__blob--main"></span>
+  </div>
+  <div class="goo-fab__list" id="goo-fab-list" hidden>
+    <a class="goo-fab__action" href="https://github.com/oemarino" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">GitHub</span>
+    </a>
+    <a class="goo-fab__action" href="/blog/" aria-label="Blog">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h10v11H3zM5.5 6h5M5.5 8.5h5M5.5 11h3"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">Blog</span>
+    </a>
+    <a class="goo-fab__action" href="/#contact" aria-label="Contact">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.2 5.5 4.3 5.5-4.3"/></svg>
+      <span class="goo-fab__tip" aria-hidden="true">Contact</span>
+    </a>
+  </div>
+  <button type="button" class="goo-fab__toggle" id="goo-fab-toggle" aria-expanded="false" aria-controls="goo-fab-list" aria-label="Quick actions">
+    <svg class="goo-fab__plus" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <path d="M10 4v12M4 10h12"/>
+    </svg>
+  </button>
+</div>
+<script src="/js/icon-swap.js" defer></script>
+<script src="/js/toast.js" defer></script>
+<script src="/js/theme-toggle.js" defer></script>
+<script src="/js/sticky-header.js" defer></script>
+<script src="/js/nav-dropdown.js" defer></script>
+<script src="/js/mobile-nav.js" defer></script>
+<script src="/js/liquid-heart.js" defer></script>
+<script src="/js/blog-post.js" defer></script>
+<script src="/js/card-tilt.js" defer></script>
+<script src="/js/edge-glow.js" defer></script>
+<script src="/js/mobile-fab.js" defer></script>
 </body>
 </html>

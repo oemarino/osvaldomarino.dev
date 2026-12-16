@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "hardening-my-homelab",
+    "title": "Hardening my homelab: 9 findings to 0",
+    "category": "hardening",
+    "tag": "Vulnerability management",
+    "tags": [
+      "Greenbone/OpenVAS",
+      "OpenSSH",
+      "ufw",
+      "nginx",
+      "Docker",
+      "Tailscale"
+    ],
+    "date": "October 20, 2026",
+    "readMinutes": 3,
+    "result": "Result: 9 findings \u2192 0 real issues",
+    "blurb": "Greenbone found 6 Medium and 3 Low issues on my server. I fixed or contained every real one and proved the last one is a false positive."
+  },
+  {
+    "slug": "home-soc-with-wazuh",
+    "title": "Building a home SOC with Wazuh",
+    "category": "detection",
+    "tag": "Detection & SIEM",
+    "tags": [
+      "Wazuh",
+      "Docker",
+      "DVWA",
+      "OWASP Juice Shop",
+      "MITRE ATT&CK"
+    ],
+    "date": "October 20, 2026",
+    "readMinutes": 3,
+    "result": "Result: 3/3 SQLi caught \u00b7 0 false matches",
+    "blurb": "I deployed Wazuh, attacked my own isolated lab, and wrote down what the SIEM caught, including the SQL injection it missed."
+  },
+  {
+    "slug": "zero-open-ports-website",
+    "title": "Hosting a hardened website from home with zero open ports",
+    "category": "hosting",
+    "tag": "Secure hosting",
+    "tags": [
+      "Docker",
+      "nginx-unprivileged",
+      "Cloudflare Tunnel",
+      "CSP",
+      "ufw"
+    ],
+    "date": "October 20, 2026",
+    "readMinutes": 3,
+    "result": "Result: 0 / 1,007 IPv4 ports open",
+    "blurb": "This site runs on my homelab server, but my router has no port forward for it. Here's the container, header and tunnel setup."
+  },
+  {
+    "slug": "simulated-attack-incident-report",
+    "title": "Incident report: attacking my own lab and grading my SIEM",
+    "category": "incident-reports",
+    "tag": "Incident response",
+    "tags": [
+      "Wazuh",
+      "DVWA",
+      "OWASP Juice Shop",
+      "SQLi",
+      "MITRE ATT&CK"
+    ],
+    "date": "October 26, 2026",
+    "readMinutes": 4,
+    "result": "Takeaway: custom SQLi rule hit level 12; POST body gap documented",
+    "blurb": "I ran a controlled recon + SQLi/XSS/LFI attack chain against my isolated lab and wrote it up like a real SOC case, gaps included."
+  }
+]

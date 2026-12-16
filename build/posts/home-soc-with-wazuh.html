@@ -40,8 +40,8 @@
           <h2>Triage on real noise</h2>
           <p>While I was setting things up, a Greenbone rescan of the server was running. Its default-credential SSH checks produced <strong>735 rule 5710 alerts</strong> and <strong>1 level-10 brute-force alert</strong> within about a minute. The SIEM traced the activity to the scanner’s container, so I could confirm it was my own authorized scan and not an attack. That’s the everyday triage an analyst does: separating expected activity from real threats.</p>
      </section>
-     <section class="prose">
-          <div class="k">The honest miss</div>
+     <section class="prose callout callout--gap">
+          <div class="k callout__label">Gap found · The honest miss</div>
           <h2>Signatures have gaps</h2>
           <p>Both SQL injections worked against DVWA. Wazuh caught the <code>UNION</code>-based one with rule 31106 (“A web attack returned code 200”) but raised nothing for the boolean <code>OR '1'='1'</code> variant, even though it returned every user row. My next steps are a custom Wazuh rule for that pattern, or a WAF like ModSecurity with the OWASP Core Rule Set in front of the lab.</p>
           <p>Configs (with secrets replaced by placeholders): <a href="https://github.com/oemarino/homelab" target="_blank" rel="noopener noreferrer">github.com/oemarino/homelab</a>.</p>

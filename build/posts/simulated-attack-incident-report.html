@@ -32,8 +32,8 @@
           <p>In my <a href="/blog/home-soc-with-wazuh/">first SOC lab test</a>, the boolean <code>OR '1'='1'</code> injection returned every user row and Wazuh said nothing, because the stock rules look for keywords like <code>UNION</code> or <code>SELECT</code>. I wrote <a href="https://github.com/oemarino/homelab/blob/main/docs/wazuh-custom-rule-boolean-sqli.md" target="_blank" rel="noopener noreferrer">custom rules 100100/100101</a> that match the <em>shape</em> of a boolean injection instead.</p>
           <p>This time, all three boolean variants raised <strong>rule 100101 at level 12</strong>, the highest-severity alerts of the whole exercise, mapped to MITRE ATT&amp;CK <strong>T1190</strong> (Exploit Public-Facing Application). Recon was also caught by a <em>correlation</em> rule, not just a pile of individual 404s, which is the early “someone is scanning us” signal an analyst wants.</p>
      </section>
-     <section class="prose">
-          <div class="k">The honest misses</div>
+     <section class="prose callout callout--gap">
+          <div class="k callout__label">Gap found · The honest misses</div>
           <h2>Where my pipeline is blind</h2>
           <ul>
             <li><strong>SQL injection in a POST body.</strong> The Juice Shop login bypass worked and raised nothing. nginx access logs record the method, URL and status code, not the request body, so a log-based SIEM never saw the payload. The fix is body inspection: a WAF like ModSecurity or Coraza with the OWASP Core Rule Set in front of the lab.</li>
