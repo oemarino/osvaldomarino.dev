@@ -109,7 +109,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta name="author" content="Osvaldo Marino">
 <script src="/js/theme-init.js"></script>
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v=2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="canonical" href="{canonical}">

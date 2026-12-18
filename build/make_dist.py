@@ -13,7 +13,7 @@ if dst.exists():
     shutil.rmtree(dst)
 shutil.copytree(src, dst)
 css = (src / "css" / "style.css").read_text()
-tag = re.compile(r'<link rel="stylesheet" href="/css/style\.css">')
+tag = re.compile(r'<link rel="stylesheet" href="/css/style\.css(?:\?[^"]*)?">')
 n = 0
 for f in dst.rglob("*.html"):
     t = f.read_text()
